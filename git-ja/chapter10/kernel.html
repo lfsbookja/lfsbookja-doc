@@ -12,10 +12,10 @@
     "text/css" media="print" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   </head>
-  <body class="lfs" id="lfs-r13.1-51">
+  <body class="lfs" id="lfs-r13.1-53">
     <div class="navheader">
       <h4>
-        Linux From Scratch - Version r13.1-51
+        Linux From Scratch - Version r13.1-53
       </h4>
       <h3>
         第10章 LFS システムのブート設定
@@ -41,7 +41,7 @@
         </li>
         <li class="home">
           <a accesskey="h" href="../index.html" title=
-          "Linux From Scratch - Version r13.1-51">ホーム</a>
+          "Linux From Scratch - Version r13.1-53">ホーム</a>
         </li>
       </ul>
     </div>
@@ -555,7 +555,7 @@
           アーキテクチャーの場合の例です。
         </p>
         <pre class="userinput"><kbd class=
-        "command">cp -iv arch/x86/boot/bzImage /boot/vmlinuz-7.3.8-lfs-r13.1-51</kbd></pre>
+        "command">cp -iv arch/x86/boot/bzImage /boot/vmlinuz-7.3.8-lfs-r13.1-53</kbd></pre>
         <p>
           <code class="filename">System.map</code> はカーネルに対するシンボルファイルです。
           このファイルはカーネル API の各関数のエントリポイントをマッピングしています。
@@ -638,15 +638,35 @@
           </p>
         </div>
       </div>
+      <div class="configuration" lang="ja" xml:lang="ja">
+        <h2 class="sect2">
+          <a id="conf-inotify" name="conf-inotify"></a>10.3.2 Linux Inotify
+          Limits の設定
+        </h2>
+        <p>
+          多くのアプリケーションでは <a class="ulink" href=
+          "https://man.archlinux.org/man//inotify.7">inotify(7)</a> API
+          を使って、ファイルシステム内のイベントを監視しています。 inotify
+          リソースのデフォルト制限は、そういったアプリケーションにとって非常に厳しいものとなっています。 そこでその制限値をここで増やします。
+        </p>
+        <pre class="userinput"><kbd class=
+        "command">cat &gt; /etc/sysctl.d/inotify.conf &lt;&lt; EOF
+<code class="literal"># Begin /etc/sysctl.d/inotify.conf
+fs.inotify.max_queued_events = 32768
+fs.inotify.max_user_instances = 512
+fs.inotify.max_user_watches = 524288
+# End /etc/sysctl.d/inotify.conf</code>
+EOF</kbd></pre>
+      </div>
       <div class="content" lang="ja" xml:lang="ja">
         <h2 class="sect2">
-          <a id="contents-kernel" name="contents-kernel"></a>10.3.2 Linux の構成
+          <a id="contents-kernel" name="contents-kernel"></a>10.3.3 Linux の構成
         </h2>
         <div class="segmentedlist">
           <div class="seglistitem">
             <div class="seg">
               <strong class="segtitle">インストールファイル:</strong> <span class=
-              "segbody">config-7.3.8, vmlinuz-7.3.8-lfs-r13.1-51, and
+              "segbody">config-7.3.8, vmlinuz-7.3.8-lfs-r13.1-53, and
               System.map-7.3.8</span>
             </div>
             <div class="seg">
@@ -683,7 +703,7 @@
                   <p>
                     <a id="lfskernel" name="lfskernel"></a><span class=
                     "term"><code class=
-                    "filename">vmlinuz-7.3.8-lfs-r13.1-51</code></span>
+                    "filename">vmlinuz-7.3.8-lfs-r13.1-53</code></span>
                   </p>
                 </td>
                 <td>
@@ -737,7 +757,7 @@
         </li>
         <li class="home">
           <a accesskey="h" href="../index.html" title=
-          "Linux From Scratch - Version r13.1-51">ホーム</a>
+          "Linux From Scratch - Version r13.1-53">ホーム</a>
         </li>
       </ul>
     </div>
